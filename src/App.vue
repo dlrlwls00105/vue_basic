@@ -1,9 +1,11 @@
 <template>
-  <div>hello world vue</div>
+Hello World Vue
 </template>
 
 <script>
+export default{
 
+}
 </script>
 
 <style>
