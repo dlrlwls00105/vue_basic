@@ -94,7 +94,11 @@ export default {
   },
   methods:{
     scrollPaging(){
-        console.log("heeer")
+        //003 현재화면높이 + 스크롤로 이동한 거리 > 전체화면높이-n이 성립하면 추가 데이터로드
+        const isBottom = window.innerHeight + window.scrollY > document.body.offsetHeight-200;
+        if(isBottom){
+            console.log("test");
+        }
     },
     searchProduct(){
         //001-2
