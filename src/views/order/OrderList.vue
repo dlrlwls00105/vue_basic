@@ -38,6 +38,7 @@
 import axios from 'axios';
 
 export default{
+        props:['isMyPage'],
     data(){
         return {
             // 헤더와 매핑돼서 들어감
@@ -46,8 +47,14 @@ export default{
         }
     },
     async created(){
-         const result = await axios.get(`${process.env.VUE_APP_API_BASE_URL}/ordering/list`);
+        if(this.isMyPage){
+         const result = await axios.get(`${process.env.VUE_APP_API_BASE_URL}/ordering/myorders`);
          this.orderList = result.data;
+        }else{
+            const result = await axios.get(`${process.env.VUE_APP_API_BASE_URL}/ordering/list`);
+            this.orderList = result.data;
+        }
+
     }
 }
 

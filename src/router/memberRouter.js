@@ -2,6 +2,7 @@ import MemberCreate from "@/views/member/MemberCreate.vue";
 import MemberDetail from "@/views/member/MemberDetail.vue";
 import MemberList from "@/views/member/MemberList.vue";
 import MemberLogin from "@/views/member/MemberLogin.vue";
+import MyPage from "@/views/member/MyPage.vue";
 
 export const memberRouter=[
     {
@@ -19,9 +20,14 @@ export const memberRouter=[
         name:"MemberList",
         component: MemberList
     },
-         {
+    {
         path:"/member/detail/:memberId",
         name:"MemberDetail",
-        component: MemberDetail
+        component: MemberDetail,
+    },
+    {
+        path:"/member/mypage",
+        name:"MyPage",
+        component: MyPage
     },
 ]

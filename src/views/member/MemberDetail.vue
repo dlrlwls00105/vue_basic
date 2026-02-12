@@ -1,18 +1,21 @@
 <template>
-    회원상세조회
     <v-container>
         <v-row>
             <v-col>
                 <v-card>
                     <v-card-title class="text-center text-h5">
-                        회원목록
+                        회원상세조회
                     </v-card-title>
                     <v-card-text>
                         <v-table>
                             <tbody>
                                 <tr>
                                     <td>ID:</td><td>{{ member.id }}</td>
+                                </tr>
+                                <tr>
                                     <td>NAME:</td><td>{{ member.name }}</td>
+                                </tr>
+                                <tr>
                                     <td>EMAIL:</td><td>{{ member.email }}</td>
                                 </tr>
                             </tbody>
@@ -27,6 +30,7 @@
 <script>
 import axios from 'axios'
 export default {
+    props:['isMyPage'],
   data() {
     return {
       member: {},
@@ -43,11 +47,14 @@ export default {
     //     Authorization: `Bearer ${token}`,
     //   },
     // })
-    
-    const id =this.$route.params.memberId;
+    if(this.isMyPage){
+        const result = await axios.get(`${process.env.VUE_APP_API_BASE_URL}/member/myinfo`);
+        this.member = result.data;
+    }else{
+        const id =this.$route.params.memberId;
         const result = await axios.get(`${process.env.VUE_APP_API_BASE_URL}/member/detail/${id}`);
         this.member = result.data;
-        console.log(result.data)
+    }
     }catch(e){
         console.error(e);
     }
