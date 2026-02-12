@@ -27,19 +27,19 @@
                     </v-row>
                 </v-form>
             </v-col>
-            <v-col cols="auto">
+            <v-col cols="auto" v-if="!isAdmin">
                 <v-btn  color="primary">장바구니</v-btn>
                 <v-btn  color="primary" @click="createOrder()">주문하기</v-btn>
             </v-col>
-            <v-col cols="auto">
-                <v-btn :to="`/product/create`" color="primary">상품등록</v-btn>
+            <v-col cols="auto" v-if="isAdmin">
+                <v-btn :to="`/product/create`" color="primary" >상품등록</v-btn>
             </v-col>
         </v-row>
         <v-row>
             <v-col>
                 <v-card>
                     <v-card-title class="text-center text-h5">
-                        상품목록
+                        {{pageTitle}}
                     </v-card-title>
                     <v-card-text>
                         <v-table>
@@ -76,6 +76,8 @@
 <script>
 import axios from 'axios'
 export default {
+    // 화면을 호출하는 쪽에서 넘긴 props 변수를 아래와 같이 받아서 변수로 사용가능
+  props: ['isAdmin', 'pageTitle'],
   data() {
     return {
         isLastPage: false,
