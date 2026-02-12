@@ -78,6 +78,8 @@ import axios from 'axios'
 export default {
   data() {
     return {
+      pageSize: 5,
+      pageNumber: 0,
       productList: [],
     //   001초기값
       searchType:"optional",
@@ -87,8 +89,13 @@ export default {
     }
   },
   created() {
+    this.loadData();
+    window.addEventListener("scroll", this.scrollPaging);
   },
   methods:{
+    scrollPaging(){
+        console.log("heeer")
+    },
     searchProduct(){
         //001-2
         this.loadData();
@@ -97,7 +104,7 @@ export default {
         try{
             // 이름 반드시 params라는 이름의 객체를 사용하여 쉽게 파라미터형식으로 url 조립
             // http://localhost:8080/product/list?size=10&page=1&productName=apple
-            let params={};
+            let params={size:this.pageSize , page:this.pageNumber };
             if(this.searchType==="productName"){
                 // 객체에 값 추가 put
                 params.productName=this.searchValue;
