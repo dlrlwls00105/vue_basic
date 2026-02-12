@@ -78,13 +78,15 @@ import axios from 'axios'
 export default {
   data() {
     return {
-      pageSize: 5,
-      pageNumber: 0,
-      productList: [],
-    //   001초기값
-      searchType:"optional",
-      searchValue:"",
-      searchOptions:[{text:"선택",value:"optional"},{text:"상품명",value:"productName"},{text:"카테고리", value:"category"}],
+        isLastPage: false,
+        isLoading: false,
+        pageSize: 5,
+        pageNumber: 0,
+        productList: [],
+        //   001초기값
+        searchType:"optional",
+        searchValue:"",
+        searchOptions:[{text:"선택",value:"optional"},{text:"상품명",value:"productName"},{text:"카테고리", value:"category"}],
     // 
     }
   },
@@ -96,16 +98,24 @@ export default {
     scrollPaging(){
         //003 현재화면높이 + 스크롤로 이동한 거리 > 전체화면높이-n이 성립하면 추가 데이터로드
         const isBottom = window.innerHeight + window.scrollY > document.body.offsetHeight-200;
-        if(isBottom){
-            console.log("test");
+        if(isBottom && !this.isLoading && !this.isLastPage){
+            this.loadData();
+            console.log(this.isLastPage);
+            console.log("추가데이터로드");
         }
     },
     searchProduct(){
+        this.isLastPage= false;
+        this.isLoading= false;
+        this.pageNumber= 0;
+        this.productList= [];
         //001-2
         this.loadData();
     },  
     async loadData(){
         try{
+            // 막아서블록처리?
+            this.isLoading = true;
             // 이름 반드시 params라는 이름의 객체를 사용하여 쉽게 파라미터형식으로 url 조립
             // http://localhost:8080/product/list?size=10&page=1&productName=apple
             let params={size:this.pageSize , page:this.pageNumber };
@@ -117,7 +127,14 @@ export default {
             }
             // /product/list {params:{productName:테스트1}}
             const result = await axios.get(`${process.env.VUE_APP_API_BASE_URL}/product/list`,{params});
-            this.productList = result.data.content.map(p=>({...p, productCount:0, selected:false }))
+            const additionalData = result.data.content.map(p=>({...p, productCount:0, selected:false }))
+            if(additionalData.length==0){
+                this.isLastPage=true;
+            }
+            this.productList = [...this.productList, ...additionalData];
+            this.pageNumber++;
+
+            this.isLoading = false;
             // console.log('productList === ', this.productList)
         }catch(e){
             console.error(e);
