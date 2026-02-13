@@ -6,7 +6,7 @@
                     <div v-if="userRole==='ADMIN'">
                         <v-btn :to="'/member/list'">회원관리</v-btn>
                         <v-btn :to="'/product/manage'">상품관리</v-btn>
-                        <v-btn :to="'/order/list'">실시간주문건수</v-btn>
+                        <v-btn :to="'/order/list'">실시간주문건수{{ liveOrderCount }}</v-btn>
                     </div>
                 </v-col>
                 <v-col class="text-center" >
@@ -34,6 +34,7 @@ export default{
         return{
             userRole: null,
             isLogined: null,
+            liveOrderCount: 0
         }
     },
     computed:{
@@ -59,6 +60,10 @@ export default{
         });
         sse.addEventListener('connect', (event) => {
             console.log(event);
+        });
+        sse.addEventListener('ordered', (event) => {
+            console.log(event);
+            this.liveOrderCount++;
         });
             // const accessToken = localStorage.getItem("accessToken");
             // // 일반적인 get요청과 다르다?
