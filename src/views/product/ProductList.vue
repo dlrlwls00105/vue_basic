@@ -28,7 +28,7 @@
                 </v-form>
             </v-col>
             <v-col cols="auto" v-if="!isAdmin">
-                <v-btn  color="primary">장바구니</v-btn>
+                <v-btn  color="primary" @click="addCart()">장바구니</v-btn>
                 <v-btn  color="primary" @click="createOrder()">주문하기</v-btn>
             </v-col>
             <v-col cols="auto" v-if="isAdmin">
@@ -74,6 +74,7 @@
 </template>
 
 <script>
+import { cartStore } from '@/components/store/cart';
 import axios from 'axios'
 export default {
     // 화면을 호출하는 쪽에서 넘긴 props 변수를 아래와 같이 받아서 변수로 사용가능
@@ -96,6 +97,7 @@ export default {
     this.loadData();
     window.addEventListener("scroll", this.scrollPaging);
   },
+
   methods:{
     scrollPaging(){
         //003 현재화면높이 + 스크롤로 이동한 거리 > 전체화면높이-n이 성립하면 추가 데이터로드
@@ -114,6 +116,12 @@ export default {
         //001-2
         this.loadData();
     },  
+
+    addCart(){
+        const cart=cartStore();                                                                                      //서버지정이름
+        const data = this.productList.filter(p=>p.selected && p.productCount > 0).map(p=>({productId:p.id, productName: p.name, productCount:p.productCount, price:p.price}));
+        data.forEach(p=>cart.addCart(p));
+    },
     async loadData(){
         try{
             // 막아서블록처리?

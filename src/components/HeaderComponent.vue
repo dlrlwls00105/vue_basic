@@ -26,15 +26,22 @@
 </template>
 <script>
 import { jwtDecode } from 'jwt-decode';
+import { cartStore } from './store/cart';
 
 export default{
     data(){
         return{
             userRole: null,
             isLogined: null,
-            totalQuantity:0
         }
     },
+    computed:{
+        totalQuantity(){
+            const store = cartStore();
+            return store.getTotalQuantity;
+        }
+    },
+    
     methods:{
         doLogout(){
             localStorage.clear();
@@ -51,6 +58,7 @@ export default{
             // console.log(payload);
             this.isLogined = true;
         }
-    }
+    },
+
 }
 </script>
