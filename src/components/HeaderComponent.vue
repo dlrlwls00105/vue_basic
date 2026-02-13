@@ -41,14 +41,18 @@ export default{
             return store.getTotalQuantity;
         }
     },
-    
+
     methods:{
         doLogout(){
             localStorage.clear();
             this.isLogined=false;
             this.userRole=null;
             this.$router.push("/");
-        }
+        },
+        sseConnect(){
+            console.log("connect요청 시작");
+            const
+        },
     },
     created(){
         const accessToken = localStorage.getItem("accessToken");
@@ -58,7 +62,9 @@ export default{
             // console.log(payload);
             this.isLogined = true;
         }
+        if(this.userRole==='ADMIN'){
+            this.sseConnect();
+        }
     },
-
 }
 </script>

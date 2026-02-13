@@ -19,6 +19,12 @@ export const cartStore = defineStore('cart', {
                 this.productInCart.push(product);
             }
             localStorage.setItem("productsInCart", JSON.stringify(this.productInCart));
+        },
+        clearCart(){
+            localStorage.removeItem("productsInCart");
+            localStorage.removeItem("totalQuantity");
+            this.productInCart = [];
+            this.totalQuantity = 0;
         }
     },
     // 상태값을 가져가기위한 메서드
