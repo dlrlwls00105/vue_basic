@@ -28,7 +28,7 @@
                 </v-form>
             </v-col>
             <v-col cols="auto" v-if="!isAdmin">
-                <v-btn  color="primary" @click="addCart()">장바구니</v-btn>
+                <v-btn  color="secondary" @click="addCart()">장바구니</v-btn>
                 <v-btn  color="primary" @click="createOrder()">주문하기</v-btn>
             </v-col>
             <v-col cols="auto" v-if="isAdmin">
