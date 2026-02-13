@@ -6,6 +6,7 @@ import { router } from './router';
 import vuetify from './plugins/vuetify';
 import '@mdi/font/css/materialdesignicons.css'
 import axios from 'axios';
+import { createPinia } from 'pinia';
 const app = createApp(App);
 // axios의 모든 요청을 인터셉팅하여 모든 요청마다 액세스 토큰을 자동으로 포함
 axios.interceptors.request.use(
@@ -44,7 +45,8 @@ axios.interceptors.response.use(
         return Promise.reject(error);
     }
 )
-
+const pinia = createPinia();
+app.use(pinia);
 app.use(router);
 app.use(vuetify)
 app.mount('#app')

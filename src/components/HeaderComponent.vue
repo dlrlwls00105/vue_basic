@@ -12,7 +12,7 @@
                 <v-col class="text-center" >
                     <v-btn :to="'/'">my shop</v-btn></v-col>
                 <v-col class="d-flex justify-end">
-                        <v-btn v-if="isLogined" :to="'/order/cart'">장바구니</v-btn>
+                        <v-btn v-if="isLogined" :to="'/order/cart'">장바구니 {{ totalQuantity }}</v-btn>
                         <v-btn v-if="isLogined" :to="'/product/list'">상품목록</v-btn>
                         <v-btn v-if="isLogined" :to="'/member/mypage'">마이페이지</v-btn>
                         <v-btn v-if="!isLogined" :to="'/member/create'">회원가입</v-btn>
@@ -31,7 +31,8 @@ export default{
     data(){
         return{
             userRole: null,
-            isLogined: null
+            isLogined: null,
+            totalQuantity:0
         }
     },
     methods:{

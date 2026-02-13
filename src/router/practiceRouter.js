@@ -7,6 +7,7 @@ import VuetifyComponent from "@/components/practice/4_VuetifyComponent.vue";
 import RouteComponent from "@/components/practice/5_RouteComponent.vue";
 import RouteComponent2 from "@/components/practice/5_RouteComponent2.vue";
 import RouteComponent3 from "@/components/practice/5_RouteComponent3.vue";
+import StoreTestComponent from "@/components/practice/6_StoreTestComponent.vue";
 export const practiceRouter = [
     {
         path: "/practice/test",
@@ -52,6 +53,11 @@ export const practiceRouter = [
         path: "/practice/route3/:productId",
         name: "RouteComponent3",
         component: RouteComponent3
+    },
+      {
+        path: "/practice/store",
+        name: "StoreTestComponent",
+        component: StoreTestComponent
     },
     // {
     //     path: "/practice/route3/:productId",
