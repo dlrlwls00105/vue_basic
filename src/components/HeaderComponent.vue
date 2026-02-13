@@ -27,6 +27,7 @@
 <script>
 import { jwtDecode } from 'jwt-decode';
 import { cartStore } from './store/cart';
+import { EventSourcePolyfill } from 'event-source-polyfill';
 
 export default{
     data(){
@@ -49,9 +50,26 @@ export default{
             this.userRole=null;
             this.$router.push("/");
         },
-        sseConnect(){
-            console.log("connect요청 시작");
-            const
+        async sseConnect(){
+            const token = localStorage.getItem("accessToken");
+            const sse = new EventSourcePolyfill(`${process.env.VUE_APP_API_BASE_URL}/sse/connect`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
+        sse.addEventListener('connect', (event) => {
+            console.log(event);
+        });
+            // const accessToken = localStorage.getItem("accessToken");
+            // // 일반적인 get요청과 다르다?
+            // // axios요청이 아니므로 직접 토큰 세팅2.13 2.14
+            // const sse = new EventSourcePolyfill(`${process.env.VUE_APP_API_BASE_URL}/sse/connect`,data), 
+            // headers: {Authorization:`Bearer ${at}`})
+            
+            // //
+            // sse.addEventListener('connect', (event)=>{
+            //     console.log(event);//connect  들어왔다 연결완료
+            // });
         },
     },
     created(){
@@ -62,6 +80,7 @@ export default{
             // console.log(payload);
             this.isLogined = true;
         }
+
         if(this.userRole==='ADMIN'){
             this.sseConnect();
         }
